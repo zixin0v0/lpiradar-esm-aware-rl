@@ -1,0 +1,11 @@
+﻿old_path,new_path,type,notes
+references/papers/1.pdf,references/papers/2023-electronics-ren.pdf,paper,Ren et al. Electronics 2023
+references/papers/lpi 4.pdf,references/papers/2020-sensors-xue.pdf,paper,Xue et al. Sensors 2020
+references/papers/lpi 5.pdf,references/papers/2014-radar_ecm-xiao.pdf,paper,肖鹏等 雷达与对抗 2014
+references/papers/lpi7.pdf,references/papers/2022-symmetry-quan.pdf,paper,Quan et al. Symmetry 2022
+references/papers/lpi10.pdf,references/papers/2020-sensors-ma.pdf,paper,Ma et al. Sensors 2020
+references/extracted_text/1.txt,references/extracted_text/2023-electronics-ren.txt,extracted_text,Text extracted from Ren 2023
+references/extracted_text/lpi_4.txt,references/extracted_text/2020-sensors-xue.txt,extracted_text,Text extracted from Xue 2020
+references/extracted_text/lpi_5.txt,references/extracted_text/2014-radar_ecm-xiao.txt,extracted_text,Text extracted from 肖鹏 2014
+references/extracted_text/lpi7.txt,references/extracted_text/2022-symmetry-quan.txt,extracted_text,Text extracted from Quan 2022
+references/extracted_text/lpi10.txt,references/extracted_text/2020-sensors-ma.txt,extracted_text,Text extracted from Ma 2020

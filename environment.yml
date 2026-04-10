@@ -1,0 +1,18 @@
+﻿name: lpi_radar
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python>=3.10
+  - pip
+  - numpy>=1.24.0
+  - scipy>=1.10.0
+  - matplotlib>=3.7.0
+  - opencv
+  - tqdm>=4.65.0
+  - h5py>=3.8.0
+  - gymnasium>=0.29.1
+  - pytorch>=2.1.0
+  - pytest
+  - pip:
+      - -e .

@@ -1,0 +1,1411 @@
+sensors
+Article
+Dwell Time Allocation Algorithm for Multiple Target
+Tracking in LPI Radar Network Based on
+Cooperative Game
+Chenyan Xue 1,2, Ling Wang 1,*
+and Daiyin Zhu 1
+1
+Key Laboratory of Radar Imaging and Microwave Photonics, Ministry of Education, Nanjing University of
+Aeronautics and Astronautics, Nanjing 210016, China; xuechenyan@nuaa.edu.cn (C.X.);
+zhudy@nuaa.edu.cn (D.Z.)
+2
+Leihua Electronic Technology Research Institute, Aviation Industry Corporation of China,
+Wuxi 214063, China
+*
+Correspondence: tulip_wling@nuaa.edu.cn; Tel.: +86-137-051-68962
+Received: 24 September 2020; Accepted: 19 October 2020; Published: 21 October 2020
+
+
+Abstract: To solve the problem of dwell time management for multiple target tracking in Low
+Probability of Intercept (LPI) radar network, a Nash bargaining solution (NBS) dwell time allocation
+algorithm based on cooperative game theory is proposed. This algorithm can achieve the desired
+low interception performance by optimizing the allocation of the dwell time of each radar under
+the constraints of the given target detection performance, minimizing the total dwell time of radar
+network. By introducing two variables, dwell time and target allocation indicators, we decompose
+the dwell time and target allocation into two subproblems. Firstly, combining the Lagrange relaxation
+algorithm with the Newton iteration method, we derive the iterative formula for the dwell time of
+each radar. The dwell time allocation of the radars corresponding to each target is obtained. Secondly,
+we use the ﬁxed Hungarian algorithm to determine the target allocation scheme based on the dwell
+time allocation results. Simulation results show that the proposed algorithm can eﬀectively reduce
+the total dwell time of the radar network, and hence, improve the LPI performance.
+Keywords: radar network; low probability of intercept (LPI); cooperative game; Nash bargaining
+solution (NBS); dwell time allocation
+1. Introduction
+The dwell time management of radar is an important means to improve the Low Probability of
+Intercept (LPI) performance of a radar network. The existing research on time management of a radar
+network system focuses on the inﬂuence of the radiation interval, but ignores the beam dwell time.
+The transmitting parameters of digital array radar (DAR) networks can be dynamically controlled in
+the detection of targets. A reasonable selection of transmitting parameters including the dwell time,
+radiation interval, and transmitting power, which can improve the radar detection ability and the
+LPI performance. As to the time resource, both the radiation interval and the dwell time of a single
+radiation of DAR can be adjusted adaptively. Increasing the radiation interval of DAR and reducing
+the dwell time of a single radiation radar beam on the target are two main measures to improve the
+LPI performance of a DAR network.
+The dwell time directly aﬀects the signal to interference plus noise ratio (SINR) of the target,
+and hence, aﬀect the tracking accuracy and the detection probability. In order to increase the SINR,
+the dwell time of the beam can be increased, but this simultaneously increases the probability of being
+detected by the passive detection system, which is unfavorable for maintaining the LPI performance of
+DAR networks.
+Sensors 2020, 20, 5944; doi:10.3390/s20205944
+www.mdpi.com/journal/sensors
+Sensors 2020, 20, 5944
+2 of 19
+In the target tracking by a DAR network, dwell time management refers to the joint management
+of the radar allocation mode and the duration of the dwell time. In ref. [1], the dwell time optimization
+was studied for the ﬁrst time. Under the premise of meeting the given requirements on the target
+tracking performance, the radar time resource consumption was minimized. In ref. [2], a joint allocation
+method for beam pointing and dwell time was proposed for multiple target tracking. The expression
+of Bayesian Cramér-Rao Lower Bound (BCRLB) with regard to the dwell time was derived, from
+which the total dwell time can be minimized given the tracking accuracy of each target. In order
+to improve the radar system eﬃciency, a method of beam dwell time scheduling was proposed in
+ref. [3]. In ref. [4], the particle swarm optimization (PSO) algorithm was introduced to manage the
+dwell time of multiple sectors monitored by a multiple functional radar. An optimal monitoring area
+coverage along with an optimal detection probability can be achieved by an automatic allocation of
+the dwell time. In conclusion, the existing studies above put forward the idea of how to optimize the
+dwell time of radar beams and provide eﬀective methods, but do not address well the dwell time
+optimization problem in the scenario of multiple target tracking by a radar network, especially the
+dwell time optimization by taking into account the LPI.
+Game theory has been proven to be a powerful tool for the radar network resource allocation [5].
+Game theory models can be divided into the non-cooperative game model and cooperative game
+model depending on the interaction between the decision makers in the radar network considered.
+In non-cooperative game models, each player acts in a selﬁsh and rational way. For solving the problem
+of power allocation in radar networks, a wide range of non-cooperative game model algorithms have
+been proposed [6–15]. Zhou et al. [6–9] studied the problems of radio frequency (RF) congestion and
+shortage of RF spectrum resources. Through spectrum sharing between diﬀerent wireless devices,
+it can alleviate the competition on the RF spectrum between radar and wireless communication systems.
+Gogineni et al. [10] designed a polarization waveform for the target detection by a distributed Multiple
+Input Multiple Output (MIMO) radar in the form of a two player zero sum game. No training data
+were needed. Song et al. [11] established a two player zero sum game model for the confrontation
+between targets and distributed MIMO radars. Piezzo et al. [12] proposed a radar network signal
+coding using the non-cooperative game model, in which each radar is regarded as participants in
+the game and the SINR performance of the radar network is maximized by optimizing the coding
+of the transmission signals of each radar. Bacci et al. [13] modeled a radar network with a rational
+player in a non-cooperative game, in which a power allocation algorithm was designed and a good
+trade-oﬀbetween target detection performance and power could be achieved. Deligiannis et al. [14]
+studied the competitive power allocation problem of MIMO Radar considering the multiple target
+jamming, which was modeled as a non-cooperative game to minimize the total transmit power of the
+radar for a given detection threshold. Deligiannis et al. [15] studied the power allocation strategy in
+the framework of non-cooperative game theory. The Nash equilibrium (NE) was carried out for the
+Multistatic MIMO radar network.
+Compared with cooperative game theory, the non-cooperative game theory method degrades the
+system performance [5], because each participant in the non-cooperative game acts in a selﬁsh and
+rational way to maximize their own success. Thus, the cooperative game model is expected to be more
+suitable for resource allocation in radar networks. The Nash bargaining solution (NBS) is a promising
+candidate solution. Most existing research focuses on ﬁnding the NBS for the transmission power
+allocation. Sun et al. [16] used game theory to model the optimal resource management in the problem
+of target localization. An optimal power allocation algorithm was proposed based on the cooperative
+game theory. The Shapley value was used to represent the contribution of each radar transmitter.
+Monte Carlo simulation results showed that the algorithm can provide higher target localization
+accuracy than the uniform power allocation method. Chen et al. [17] proposed a distributed power
+management method for synchronous and asynchronous network cooperative location and derive the
+NBS of power allocation for cooperative positioning. In addition, Chen et al. [18] extended the formula
+in [16] to the target tracking problem by introducing a motion model of the target.
+Sensors 2020, 20, 5944
+3 of 19
+With the rapid development of advanced interceptors, the LPI design has become an important
+part of modern radar systems [19–21]. The radar dwell time resources must be reduced as much as
+possible for good LPI performance. Shi et al. [22] proposed a power allocation method considering the
+LPI of the radar network using the idea of cooperative game. The LPI performance is improved by
+minimizing the total transmit power constrained by predetermined target detection. A new network
+utility function based on SINR is deﬁned and used as an index to evaluate the power allocation
+performance. The existence and uniqueness of NBS in the proposed cooperative power allocation
+model is proved. The inﬂuence of the relative geometry of the target and radar and the radar cross
+section (RCS) of the target on the power allocation are analyzed in detail.
+In conclusion, the resource management of radar networks based on game theory has gained
+much interest, but the dwell time optimization of the radar network for multiple target tracking is not
+considered, especially for LPI radar networks. Thus, how to optimize the allocation of radar dwell
+time with better LPI performance needs to be addressed as a key part of the resource management of
+LPI radar networks.
+In this paper, we focus on the dwell time management of an LPI radar network operating for
+multiple target tracking. We propose a dwell time allocation algorithm based on the cooperative game
+theory. Two variables, including the dwell time and target allocation indicators, are optimized.
+The dwell time allocation and the target allocation are treated as two subproblems. Firstly,
+a comprehensive utility function accounting for the target detection performance is designed. A model
+for the dwell time allocation of the radar network exploiting NBS is established. The Lagrange
+relaxation algorithm is used to obtain the optimal dwell time strategy of each radar. The Newton
+iteration method is used to obtain the iterative formula for the dwell time of each radar. Consequently,
+the optimal dwell time allocation for each target is obtained. Secondly, according to the dwell time
+allocation results, the ﬁxed Hungary algorithm is used to determine the target allocation schemes.
+The organization of the rest of the paper is as follows: In Section 2, the target motion model for
+a multi-target scenario is presented and the received signals of the radar network are formulated.
+In Section 3, the concept of cooperative game theory is brieﬂy elaborated followed by the design of a
+comprehensive utility function in terms of target detection performance. Then, a radar network dwell
+time allocation model exploiting NBS is established. Combining the Lagrange relaxation algorithm
+with the Newton iteration method, the iterative formula for the dwell time of each radar is derived.
+Lastly, based on the assigned dwell time, the optimization problem of radar selection is studied to
+minimize the total dwell time of radar network. Section 4 demonstrates the dwell time allocation
+algorithm by extensive simulation experiments. Section 5 draws a conclusion.
+2. Signal Model for Radar Networks
+2.1. Target Motion Model
+Suppose there are Q sparse distributed targets in the three-dimensional plane, and all the targets
+move along a straight trajectory. The model of the qth moving target is expressed as follows:
+Xq
+k = FXq
+k−1 + Wq
+(1)
+where Xq
+k = [xq
+k,
+.xq
+k, yq
+k,
+.yq
+k, zq
+k,
+.zq
+k]
+T denotes the state vector of the qth target at the kth time instant, where
+(xq
+k, yq
+k, zq
+k) and (
+.xq
+k,
+.yq
+k,
+.zq
+k) are the position and velocity of the qth target at the kth time instant, respectively.
+Wq is the process noise of the qth target. F is the target state transition matrix:
+F = I3 ⊗
+"
+1
+T
+0
+1
+#
+(2)
+where T is the sampling interval. ⊗is the operation symbol of Kronecker product. I3 is the identity
+matrix of 3 × 3.
+Sensors 2020, 20, 5944
+4 of 19
+2.2. Received Signal Model
+Suppose that there are N radars in the radar network and each radar performs the detection
+independently. For the ith radar, the received signal is expressed as follows [23]:
+si,q,k = χi,q,k
+q
+Pi,q,kxi,q,k +
+N
+X
+j=1,j,i
+ζi,j,q,k
+q
+Pj,q,kxj,q,k + wi,q,k
+(3)
+where the ﬁrst term represents the component due to the ith radar own transmission, the second
+terms represents component due to the other radars’ transmission and the last term represents the
+noise. Note that subscripts i, q, k denotes the indices of the radar, target, and time instant, respectively.
+More speciﬁcally, si,q,k denotes the sample of the received signal at the kth time instant from the qth target
+due to the ith radar transmission, xi,q,k denotes the transmitted waveform of the ith radar irradiating the
+qth target at the kth time instant, Pi,q,k and Pj,q,k are the transmitting power of the ith radar and jth radar,
+respectively, χi,q,k ∼CN
+
+0, ht
+i,q,k
+
+denotes the path gain between the ith radar and the qth target at the
+kth time instant, ζi,j,k ∼CN
+
+0, ci,j,khd
+i,j,q,k
+
+denotes the cross path gain between the ith radar and the jth
+radar, and wi,q,k ∼CN
+
+0, σ2
+denotes the Gaussian white noise with zero mean value and σ2 variance
+at the ith radar receiver. Note that ht
+i,q,k denotes the variance of path gain of the ith radar and the qth
+target, ci,j,khd
+i,j,k denotes the variance of path gain of the ith radar and the jth radar, and ci,j,k denotes the
+cross correlation coeﬃcient between the ith radar and the jth radar at the kth time instant. The variance
+of the corresponding path gain is deﬁned as follows [23]:
+ht
+i,q,k =
+GtGrσRCS
+i,q λ2
+(4π)3R4
+i,q,k
+hd
+i,j,q,k =
+G′
+tG′rλ2
+(4π)2d2
+i,j
+
+(4)
+where Gt denotes the main lobe gain of the radar transmitting antenna, Gr denotes the main lobe
+gain of the radar receiving antenna, G′
+t denotes the side lobe gain of the radar transmitting antenna,
+G′
+r denotes the side lobe gain of the radar receiving antenna, σRCS
+i,q
+denotes the radar cross section
+(RCS) of the qth target relative to the ith radar, λ denotes the wavelength of radar transmitting signal,
+Ri,q,k denotes the distance between the ith radar and the qth target at the kth time instant, and di,j denotes
+the linear distance between the ith radar and the jth radar. All path gains are assumed to be constant
+over the dwell time of the radar beam.
+The missed detection probability PMD
+i,q,k
+
+δi,q,k, γi,q,k
+
+and false alarm probability PFA
+i,q,k
+
+δi,q,k
+
+of the ith
+radar are deﬁned as [23]:
+pMD
+i,q,k
+
+δi,q,k, γi,q,k
+
+= 1 −
+
+1 +
+δi,q,k
+1−δi,q,k ·
+1
+1+γi,q,kn
+1−n
+pFA
+i,q,k
+
+δi,q,k
+
+=
+
+1 −δi,q,k
+n−1
+
+(5)
+where δi,q,k denotes the system detection threshold and n denotes the number of pulses received within
+the radar dwell time.
+The energy of the ith radar received signal is aﬀected by the dwell time of the ith radar transmission,
+and the jamming energy of the ith radar received signal is aﬀected by the dwell time of the other
+radar detection targets. The numerator of the SINR describes the return signal scattered oﬀthe target,
+while the denominator consists of the interference and noise. The return signal scattered oﬀthe target
+Sensors 2020, 20, 5944
+5 of 19
+is ht
+i,q,kti,q,k. The total interference plus noise received by the ith radar is PN
+j=1,j,i ci,jhd
+i,j,ktj,q,k + σ2. Thus,
+γi,q,k denotes the SINR value of the ith radar received echo, which is deﬁned as:
+γi,q,k =
+ht
+i,q,kti,q,k
+NP
+j=1,j,i
+ci,jhd
+i,j,ktj,q,k + σ2
+(6)
+where ti,q,k denotes the dwell time of the qth target irradiated by the ith radar at the kth time instant.
+Equation (6) can also be written as:
+γi,q,k =
+ht
+i,q,kti,q,k
+I−i,q,k
+(7)
+where I−i,q,k denotes the total interference plus noise received by the ith radar:
+I−i,q,k =
+N
+X
+j=1,j,i
+ci,jhd
+i,j,ktj,q,k + σ2
+(8)
+In order to ensure its target detection performance, the received SINR of the ith radar should not
+be less than the pre-deﬁned minimum value γmin
+th . Given pMD
+i,q,k
+
+δi,q,k, γi,q,k
+
+and pFA
+i,q,k
+
+δi,q,k
+
+, the SINR
+value received by each radar can be obtained.
+2.3. Schleher Intercept Factor
+The equation of radar system can be written as follows:
+R4
+rad = Krad
+ti,q,k
+SNRrad
+(9)
+where:
+Krad =
+PtGtGrσtλ2
+(4π)3KToBrFrL
+(10)
+where Pt is the transmitter power of the radar, σt is the RCS of target, K is the Boltzmann constant,
+T0 is the radar receiver’s noise temperature, Br is the bandwidth of radar receiver matched ﬁlter, Fr is
+the noise coeﬃcient of radar receiver, and Ri,q,k is the distance from the ith radar to the qth target. L is
+the loss coeﬃcient of radar system and SNRrad is the SNR of the radar. For the interception receiver,
+the equation is as follows:
+R2
+int = Kint
+ti,q,k
+SNRint
+(11)
+where:
+Kint =
+PtGtGiλ2
+(4π)2KToBiFiLi
+(12)
+where SNRint is the SNR of the signal processor input of the interception receiver, Gi is the antenna
+gain of the interception receiver, Bi is the bandwidth of the interception receiver, Fi is the noise Fi of the
+interception receiver, Li is the system loss coeﬃcient from the radar antenna to the interception receiver,
+and Rint is the distance from the radar network system to the interception receiver. Here, the Schleher
+interception factor is used to characterize the LPI performance of the radar network system. The Schleher
+interception factor can be calculated by the following formula:
+α = Rint
+Rrad
+(13)
+Sensors 2020, 20, 5944
+6 of 19
+where Rrad is the maximum detection range of the radar and Rint is the maximum intercept distance of
+the interception receiver. From Equation (13), we can calculate the Schleher interception factor of radar
+network system as follows:
+αi,q,k = Rint
+Rrad
+=
+
+
+K2
+int·SNRrad
+Krad·SNR2
+int
+
+
+1/4
+·
+
+ti,q,k
+1/4
+(14)
+where:
+C1 =
+
+
+K2
+int·SNRrad
+Krad·SNR2
+int
+
+
+1/4
+(15)
+According to the deﬁnition of Schleher interception factor, when αi,q,k > 1, the intercept receiver
+can detect the signal transmitted by radar; when αi,q,k ≤1, the radar can detect the target, but the
+intercept receiver cannot detect the signal transmitted by the radar. Therefore, when αi,q,k ≤1, the radar
+is in RF stealth state. In addition, with the decrease of dwell time ti,q,k, the smaller the Schleher intercept
+factor is, the better the LPI performance of radar system is.
+The Schleher interception factor substituted into Equation (6) and Equation (7). It can also be
+written as:
+γi,q,k =
+ht
+i,q,k
+
+αi,q,k
+4
+I−i,q,k(C1)4
+(16)
+where:
+I−i,q,k =
+N
+X
+j=1,j,i
+ci,jhd
+i,j,k
+ αj,q,k
+C1
+!4
++ σ2
+(17)
+3. Dwell Time Allocation Algorithm for Radar Networks Based on a Cooperative Game Model
+The genetic algorithm (GA) uses selection, crossover, and mutation operators to search the most
+optimal solution. The global searchability is strong, but the local searchability is weak. Generally,
+only the sub-optimal solution of the problem can be obtained, not the optimal solution. Classical
+nonlinear programming algorithms mostly adopt gradient descent to solve the problem, with strong
+local searchability but weak global searchability [24]. This paper adopts cooperative game models to
+avoid the shortcomings of GA’s weak local searchability and the nonlinear programming algorithm’s
+weak global searchability.
+In the non-cooperative game theory, each player chooses appropriate strategy behaviors to
+maximize their own utility [25]. In the process of selecting strategy behavior, each participant considers
+the inﬂuence of each other’s strategy choice, which belongs to selﬁsh and irrational behavior. Although
+it can ultimately make each participant reach the Nash equilibrium state, the overall eﬃciency of the
+system is not optimal.
+Compared with non-cooperative game theory, cooperative game theory refers to the way in which
+game participants adopt alliance and cooperation in the game [26]. In a cooperative game model,
+each participant adopts the method of compromise and bargaining, so that each player reaches a
+cooperative agreement. Compared with the non-cooperative game, the cooperative game pays more
+attention to the overall optimal strategy, which can increase the overall performance of the system.
+In this paper, the cooperative game theory and NBS are applied to the dwell time management
+for in the target tracking by a LPI radar network. The optimal strategy of dwell time allocation of radar
+network is studied.
+3.1. Optimization of Dwell Time Allocation Using Nash Bargaining Solution
+The cooperative game is mainly composed of two parts: all game participants, and the overall
+utility function. The set of participants in the cooperative game can be expressed as Φ = {1, 2, · · · , N},
+Sensors 2020, 20, 5944
+7 of 19
+where N denotes the number of radars in the radar network. Let s∗
+i,q,k denote the NBS of the maximum
+utility function ui,q,k(ti,q,k, T−i,q,k) in cooperative games. It is given by [23]:
+s∗
+i = arg max
+N
+Y
+i=1
+ui,q,k
+
+ti,q,k, T−i,q,k
+
+(18)
+where T−i,q,k =
+
+tmin
+j,q,k ∈S, ∀j ∈Φ, j , i
+
+denotes the dwell time set of radars except the ith radar.
+S denotes the payment set obtained by game participants after cooperation. Since the SINR γi,q,k can
+well represent the target detection performance of each radar in the radar network system, the utility
+function ui,q,k(ti,q,k, T−i,q,k) of cooperative game can be expressed by a certain function form of SINR.
+The utility function is the physical quantity of SINR measured by the ith radar when it detects targets
+with dwell time ti,q,k. The utility function ui,q,k(ti,q,k, T−i,q,k) of cooperative game involves SINR γi,q,k
+of received echo. γi,q,k represents SINR value of the ith radar received echo. γi,q,k is a function of
+Schleher interception factor αi,q,k. The Schleher interception factor αi,q,k is a function of dwell time ti,q,k.
+According to the Nash theorem, the comprehensive utility function in a cooperative game model is
+deﬁned as follows:
+Vi,q,k
+
+ti,q,k, T−i,q,k
+
+=
+N
+Y
+i=1
+ui,q,k
+
+ti,q,k, T−i,q,k
+
+=
+N
+Y
+i=1
+γi,q,k −γmin
+th
+γi,q,k
+(19)
+It can be seen from Equation (19) that the cooperative game model contains N players, and the
+strategic behavior set of the ith player is Si,q,k =
+n
+ti,q,k
+ti,q,k ∈[Tmin, Tmax]
+o
+. Under the condition that
+the total dwell time is less than the maximum dwell time Tmax of the system, each radar achieves the
+maximum utility function by bargaining with each other.
+The main purpose of this paper is to minimize the total dwell time of radar network system under
+certain target detectability constraints. In this paper, SINR is used to characterize the target detection
+performance of the system, and a new comprehensive utility function based on SINR is proposed by
+introducing the path gain parameter ht
+i,q,k. Equation (19) can be transformed into the following form:
+Vi,q,k
+
+ti,q,k, T−i,q,k
+
+=
+N
+Y
+i=1
+
+
+γi,q,k −γmin
+th
+γi,q,k
+
+
+ht
+i,q,k
+(20)
+Therefore, considering that the logarithmic utility function can guarantee that the feasible utility
+space is a convex set [23]. A dwell time allocation model based on NBS is constructed as follows:
+max
+ti,q,k,i∈Φ
+QP
+q=1
+NP
+i=1
+ht
+i,q,k ln
+ γi,q,k−γmin
+th
+γi,q,k
+
+,
+s.t.
+γi,q,k ≥γmin
+th , i ∈Φ
+
+ti,q,k = 0
+if
+vi,q,k = 0
+Tmin ≤ti,q,k ≤Tmax, i ∈Φ
+if
+vi,q,k = 1
+QP
+i=1
+vi,q,k ≤1,
+NP
+i=1
+vi,q,k = 1
+
+(21)
+where vi,q,k= 1 denotes that the ith radar irradiates the qth target, vi,q,k = 0 means that the ith radar does
+not irradiate the qth target at the kth time instant, γmin
+th
+denotes the SINR threshold of target detection
+performance, Tmax denotes the maximum dwell time of the ith radar. PQ
+q=1 vi,q,k ≤1 means that each
+radar can track at most one target, and PN
+i=1 vi,q,k= 1 means that each target is tracked by one radar at
+the kth time instant.
+Sensors 2020, 20, 5944
+8 of 19
+It should be noted that parameter ht
+i,q,k is a function related to the distance between the ith radar
+and the qth target. By introducing the parameter ht
+i,q,k, the dwell time can be reduced when the SNR
+required for reliable target detection is reduced. However, the target detection SINR requirement of
+each radar can still be guaranteed. It can be seen from the simulation results in Section 4 that the dwell
+time allocation result of a radar network system is mainly determined by the relative position of the
+target to each radar. In the process of target detection, the dwell time resource tends to be allocated to
+the radar, which is far away from the target, so as to minimize the total dwell time of the system to
+improve its LPI performance on the premise of ensuring the detection performance of each radar target.
+3.2. Iterative Algorithm for Dwell Time Allocation
+The dwell time allocation is a nonconvex optimization problem with two variables, ti,q,k and
+vi,q,k, as shown in Equation (21). The common algorithm to solve this problem is to optimize the two
+variables by a two-step decomposition method [27]. Firstly, the optimal dwell time strategy of each
+radar is determined by the Lagrange relaxation algorithm. The dwell time iteration formula of each
+radar is obtained by using the Newton iteration method. Consequently, the dwell time allocation of
+radar corresponding to each target is obtained. Secondly, according to the dwell time allocation results,
+the ﬁxed Hungary algorithm is used to determine the target allocation schemes.
+For the qth target, the optimization problem of Equation (21) can be rewritten to the form containing
+only variable ti,q,k for a given constraint condition PN
+i=1 vi,q,k= 1:
+max
+ti,q,k,i∈Φ
+NP
+i=1
+ht
+i,q,k ln
+ γi,q,k−γmin
+th
+γi,q,k
+
+s.t.
+(
+γi,q,k ≥γmin
+th , i ∈Φ
+Tmin ≤ti,q,k ≤Tmax, i ∈Φ
+(22)
+Equation (22) is an optimization problem with multiple constraints, which is solved by the
+Lagrange relaxation algorithm. By introducing Lagrange multipliers
+n
+(ηi,q,k)(l)oN
+i=1,
+n
+(µi,q,k)(l)oN
+i=1,
+and
+n
+(ψi,q,k)(l)oN
+i=1, Equation (22) can be transformed into:
+L
+n
+ui,q,k
+
+ti,q,k, T−i,q,k
+oN
+i=1,
+n
+ηi,q,k
+oN
+i=1,
+n
+µi,q,k
+oN
+i=1,
+n
+ψi,q,k
+oN
+i=1
+
+=
+NP
+i=1
+ht
+i,q,k ln
+ γi,q,k−γmin
+th
+γi,q,k
+
+−ηi,q,k
+
+γi,q,k −γmin
+th
+
++ µi,q,k
+
+ti,q,k −Tmax
+−ψi,q,k
+
+ti,q,k −Tmin
+(23)
+Find the ﬁrst-order partial derivative of Equation (23) with respect to ti,q,k, and let
+∂L/∂ti,q,k = 0, then:
+∂L
+∂ti,q,k
+=
+ht
+i,q,k
+γi,q,k−γmin
+th
+·
+∂γi,q,k
+∂ti,q,k γmin
+th
+γ2
+i,q,k
+−ηi,q,k
+∂γi,q,k
+∂ti,q,k + µi,q,k −ψi,q,k
+=
+ht
+i,q,kγi,q,k
+γi,q,k−γmin
+th
+·
+γi,q,k
+ti,q,k γmin
+th
+γ2
+i,q,k
+−ηi,q,k
+∂γi,q,k
+∂ti,q,k + µi,q,k −ψi,q,k
+=
+ht
+i,q,kγmin
+th
+ti,q,k(γi,q,k−γmin
+th ) −ηi,q,k
+γi,q,k
+ti,q,k + µi,q,k −ψi,q,k
+= 0
+(24)
+Sensors 2020, 20, 5944
+9 of 19
+Substituting Equation (7) into Equation (24), we can get the following results:
+ti,q,k
+ 
+ht
+i,q,kti,q,k
+I−i,q,k
+−γmin
+th
+!
+=
+ht
+i,q,kγmin
+th
+ηi,q,k
+γi,q,k
+ti,q,k −µi,q,k+ψi,q,k
+⇔ti,q,k
+ 
+ht
+i,q,kti,q,k
+I−i,q,k
+−γmin
+th
+!
+−
+ht
+i,q,kγmin
+th
+ηi,q,k
+γi,q,k
+ti,q,k −µi,q,k+ψi,q,k
+= 0
+(25)
+After simpliﬁcation, the optimal solution t∗
+i,q,k of the ith radar dwell time is obtained as follows:
+t∗
+i,q,k = 1
+2
+
+
+I−i,q,k
+ht
+i,q,k
+γmin
+th
++
+√
+A∗
+
+
+(26)
+where:
+A∗=
+
+
+I−i,q,k
+ht
+i,q,k
+γmin
+th
+
+
+2
++
+4γmin
+th I2
+−i,q,k
+ht
+i,q,kη∗
+i,q,k +
+
+ψ∗
+i,q,k −µ∗
+i,q,k
+
+I−i,q,k
+(27)
+With the help of Newton iterative method, the iterative formula of dwell time is obtained as follows:
+t(l+1)
+i,q,k
+=
+
+
+1
+2
+
+
+t(l)
+i,q,k
+γ(l)
+i,q,k
+γmin
+th
++
+p
+B(l)
+
+
+
+
+Tmax
+Tmin
+(28)
+where:
+B(l) =
+
+
+t(l)
+i,q,k
+γ(l)
+i,q,k
+γmin
+th
+
+
+2
++
+4γmin
+th ht
+i,q,k
+
+
+t(l)
+i,q,k
+γ(l)
+i,q,k
+
+
+2
+η(l)
+i,q,k +
+
+ψ(l)
+i,q,k −µ(l)
+i,q,k
+
+
+t(l)
+i,q,k
+γ(l)
+i,q,k
+
+
+(29)
+where l is the index of iteration times. The subgradient algorithm is used to update the Lagrange
+multipliers
+n
+(ηi,q,k)(l)oN
+i=1,
+n
+(µi,q,k)(l)oN
+i=1, and
+n
+(ψi,q,k)(l)oN
+i=1 in the dwell time allocation algorithm
+proposed in algorithm 1 to ensure the fast convergence of the algorithm:
+
+η(l+1)
+i,q,k
+=
+
+η(l)
+i,q,k −st
+
+γ(l)
+i,q,k −γmin
+th
++
+0
+µ(l+1)
+i,q,k
+=
+
+µ(l)
+i,q,k −st
+
+Tman −t(l)
+i,q,k
++
+0
+ψ(l+1)
+i,q,k
+=
+
+ψ(l)
+i,q,k −st
+
+t(l)
+i,q,k −Tmin
++
+0
+(30)
+where st is the iteration step size, l ∈{1, · · · , Lmax} and Lmax is the maximum number of iterations of the
+algorithm. It can be seen from Equation (30) that the Lagrange multipliers
+n
+(ηi,q,k)(l)oN
+i=1,
+n
+(µi,q,k)(l)oN
+i=1,
+and
+n
+(ψi,q,k)(l)oN
+i=1 can be updated by local iteration. The iterative algorithm ﬂow of dwell time
+allocation based on NBS is shown in algorithm 1.
+According to algorithm 1, the dwell time of each radar can be calculated iteratively according
+to Equation (17) under the condition of satisfying detection performance constraints. After a limited
+number of bargaining games, when the dwell time of each radar no longer changes, the optimal dwell
+time strategy
+
+t∗
+i,q,k
+N
+i=1 that meets the model optimization target q is obtained, that is, the payment set
+obtained by the game participants after cooperation. In order to meet the calculation requirements
+Sensors 2020, 20, 5944
+10 of 19
+of Algorithm 1, each radar needs to obtain the variances
+
+ht
+i,q,k
+N
+i=1 and
+
+hd
+i,j,k
+N
+j=1,j,i of each path gain
+in advance.
+Algorithm 1 Dwell time allocation algorithm based on the Nash bargaining solution (NBS)
+Step 1: Parameter initialization: At the kth time instant, for q = 1, · · · , Q, set the parameter initial values γmin
+th ,
+Tmin and Tmax, Lagrangian multipliers
+n
+(ηi,q,k)(l)oN
+i=1 ,
+n
+(µi,q,k)(l)oN
+i=1 and
+n
+(ψi,q,k)(l)oN
+i=1 , the number of
+iteration index l = 1, error tolerance ε > 0;
+Step 2: Circulation: At the kth time instant, for q = 1, · · · , Q, use Equation (28) to calculate t(l)
+i,q,k;
+Use Equation (30) to update Lagrange multipliers;
+Update l ←l + 1;
+Step 3: When
+t(l+1)
+i,q,k
+−t(l)
+i,q,k
+ < ε or l = Lmax, end the cycle;
+Step 4: Repeat Parameter update: For ∀i, update t∗
+i,q,k ←t(l)
+i,q,k.
+3.3. Radar Selection Optimization
+Through the cooperative game, the optimal solution of the dwell time of each target under the
+given radar assignment indicators can be obtained. By solving Equation (22) Q times, the optimal dwell
+time solution of radar combinations satisfying the constraint condition PN
+i=1 vi,q,k= 1 for Q targets can
+be obtained. The ﬁxed Hungarian algorithm can be used to get the optimal results of the dwell time
+and radar allocation indicators, which meet the constraint conditions PQ
+q=1 vi,q,k ≤1. Assuming that
+ti,q,k,min represents the minimum dwell time of the ith radar irradiating the qth target at the kth time
+instant, the minimum dwell time matrix tk,min at the kth time instant composed of ti,q,k,min is shown
+in Table 1.
+Table 1. Minimum dwell time matrix.
+Minimum Dwell Time
+Target No.
+1
+2
+· · ·
+Q
+Radar No.
+1
+t1,1,k,min
+t1,2,k,min
+· · ·
+t1,Q,k,min
+2
+t2,1,k,min
+t2,2,k,min
+· · ·
+t2,Q,k,min
+...
+...
+...
+· · ·
+...
+N
+tN,1,k,min
+tN,2,k,min
+· · ·
+tN,Q,k,min
+The optimization model of radar allocation indicators can be described as follows:
+min
+QP
+q=1
+NP
+i=1
+vi,q,kti,q,k,min
+s.t.
+
+QP
+q=1
+vi,q,k ≤1
+NP
+i=1
+vi,q,k = 1
+(31)
+Equation(31) is an unbalanced assignment problem, which can be solved by the ﬁxed Hungarian
+algorithm [27]. The optimal result of radar assignment indicators can be obtained by using Algorithm 2.
+Sensors 2020, 20, 5944
+11 of 19
+Algorithm 2 Radar allocation method
+Step 1: Solve the Equation (22) Q times to obtain the minimum dwell time matrix tk,min ∈ZN×Q satisfying
+PN
+i=1 vi,q,k= 1.
+Step 2: Arrange the columns of matrix tk,min in ascending order, and assign the target corresponding to the
+smallest element in the ﬁrst row to the corresponding radar combination.
+Step 3: Remove the column vector corresponding to the target assigned in step 2, and remove all row vectors
+containing the radar in the radar combination assigned in step 2.
+Step 4: Repeat steps 2 and 3 until all targets are assigned to get the optimal allocation of radar combination.
+4. Performance Veriﬁcation
+4.1. Simulation Settings
+In order to verify the eﬀectiveness of the multiple target tracking dwell time optimization algorithm
+based on cooperative game, the number of radars in radar network is assumed to be N= 6 and the
+number of targets is Q= 2. In this paper, it is assumed that each radar is in working state to calculate
+dwell time and allocate the radar. The missed detection probability pMD
+i,q,k
+
+δi,q,k, γi,q,k
+
+= 0.0027, the false
+alarm probability pFA
+i,q,k
+
+δi,q,k
+
+= 10−6, the detection threshold δi,q,k = 0.0267, and the corresponding
+SINR threshold γmin
+th
+= 10 dB. Radar parameter settings are shown in Table 2.
+Table 2. Radar Parameter.
+Parameter
+Value
+Parameter
+Value
+Transmitted gain Gt
+27 dB
+Pulse repetition interval Tr
+1 × 10−5 s
+Received gain Gr
+27 dB
+Wavelength λ
+0.01 m
+Transmitted side lobe gain G′
+t
+−30 dB
+Correlation coeﬃcient Ci,j,k
+10−4
+Received side lobe gain G′r
+Transmitted power pi,q,k
+−30 dB
+1000 W
+Background noise power σ2
+Pulses number n
+10−18 W
+512
+The initial position of target 1 is (−100, 60, 6) km, ﬂying at constant speed (300, 50, 0) m/s, and the
+initial position of target 2 is (100, 60, 6) km, ﬂying at a constant speed of (−300, −50, 0) m/s. Suppose
+that the sampling interval of radar network is T = 3 s, and the tracking process duration is 300 s.
+The maximum dwell time is Tmax= 0.1 s and the minimum value is equal to the radar pulse repetition
+period Tr. The convergence value of dwell time does not depend on the choice of Lagrange multipliers.
+Diﬀerent Lagrange multipliers only aﬀect the convergence speed of the algorithm. Set the maximum
+iteration number Lmax = 30, Lagrange multipliers η(0)
+i,q,k = 10, µ(0)
+i,q,k = 10, and ψ(0)
+i,q,k = 10, error tolerance
+ε = 10−15, and iteration step size st = 0.001. The array layout and target trajectory of radar network
+are shown in Figure 1. Where T1 and T2 are target 1 and target 2, R1 · · · R6 are radar 1 to radar 6. It can
+be calculated that C1 = 2.5407.
+Firstly, the dwell time allocation algorithm and radar selection problem based on the cooperative
+game are studied. Secondly, the relationship between the parameters of radar network to each
+target is explained when the algorithm proposed in this paper is used to track the target. Thirdly,
+the convergence of game iterations in the dwell time allocation algorithm based on the cooperative
+game is discussed and analyzed.
+Sensors 2020, 20, 5944
+12 of 19
+Figure 1. Schematic diagram of the target trajectory and radar network in the simulation scene.
+4.2. Simulation Results
+In order to analyze the inﬂuence of diﬀerent factors on the result of radar dwell time allocation,
+the dwell time allocation ratio of radar network is given. The dwell time allocation ratio of the ith radar
+for the qth target is deﬁned as:
+ηi =
+ti,q,k
+NP
+i=1
+ti,q,k
+(32)
+Figure 2 shows the distribution results of each radar and target in the radar network. Figure 3
+shows the dwell time of the radar network to each target at each time when the proposed algorithm
+tracks the target. Figures 4 and 5 show the radar dwell time allocation ratio of target 1 and target 2,
+respectively. As can be seen from Figures 2 and 4, taking target 1 as an example, in the ﬁrst 138 s,
+the distance between target 1 and radar 1 is relatively close, which is illuminated by radar 1; from 138 s,
+target 1 is close to radar 2, and until 234 s it is used to irradiate target 1; from 235 s, target 1 is close
+to radar 3, and until 300 s, radar 3 irradiates it. In the tracking process, with the movement of the
+target, the radar close to the target will be given priority. It can be seen from Figure 3 that the dwell
+time of target 1 increases with the distance away, while the dwell time of target 2 decreases with the
+distance approaching.
+Figure 2. Assignment result between radar and target in radar network.
+Sensors 2020, 20, 5944
+13 of 19
+Figure 3. Dwell time of radar network on target.
+Figure 4. Target 1 dwell time allocation ratio.
+Figure 5. Target 2 dwell time allocation ratio.
+In order to analyze the impact of dwell time optimization algorithm on LPI performance of radar
+network, the dwell time performances of the four dwell time control algorithms are compared in
+Table 3. The four algorithms are as follows: (1) the proposed algorithm; (2) the ﬁxed dwell time
+radar assignment (FDTARA) algorithm; (3) Bayesian Cramerér-Rao lower bound-genetic algorithm
+(BCRLB-GA) [28,29]; (4) the adaptive non-cooperative dwell time control (ANCDTC) algorithm [30].
+It can be seen from Table 3 that when the algorithm proposed in this paper is used for tracking, the total
+dwell time of radar network to all targets is the least, which is far lower than FDTARA tracking
+and ANCDTC algorithm tracking. It should be pointed out that BCRLB-GA ignores the interference
+constraints and optimizes the dwell time allocation in radar network without considering harmful
+Sensors 2020, 20, 5944
+14 of 19
+interference. This algorithm is superior to ANCDTC algorithm in dwell time control. ANCDTC
+algorithm consumes much longer dwell time than the algorithm proposed in this paper, because each
+participant maximizes its utility function in a selﬁsh and rational way. In order to better illustrate the
+optimization eﬀect of this algorithm in radar network, the statistics of target 3 are added in Table 3.
+The initial position of target 3 is (100, 60, 6)km, ﬂying at constant speed (300, 50, 0)m/s. Target 3 is far
+away from the radar network system, while target 1 and target 2 move in the radar network system.
+The dwell time of target 1 and target 2 is less than that of target 3 after optimized allocation of radar
+networking system.
+Table 3. Comparison of total dwell time of radar network.
+Target 1
+Target 2
+Target 3
+All of the Targets
+Proposed Algorithm
+0.53 s
+0.35 s
+0.61 s
+1.49 s
+ANCDTC
+2.27 s
+1.5 s
+2.61 s
+6.38 s
+BCRLB-GA
+0.55 s
+0.38 s
+0.66 s
+1.59 s
+FDTARA
+10 s
+10 s
+10 s
+30 s
+Figures 6 and 7 show the SINR of radar network to each target when tracking with the algorithm
+proposed in this paper. It can be seen that the SINR of all targets meets the requirements of threshold
+value. It is veriﬁed that the algorithm can control the dwell time of each radar and meet the target
+detection SINR performance.
+Figure 6. SINR for target 1.
+Figure 7. SINR for target 2.
+Figure 8 shows the curve of radar dwell time varying with the number of game iterations in
+the dwell time allocation algorithm of radar network based on cooperative game. As can be seen
+from Figure 8, the proposed algorithm can reach Nash equilibrium point after iterative calculation,
+Sensors 2020, 20, 5944
+15 of 19
+thus verifying the convergence of the algorithm. Figure 9 shows the SINR convergence performance of
+the dwell time allocation algorithm based on cooperative game. The results show that after the iterative
+calculation, the SINR of each radar converges to the SINR threshold γmin
+th . As shown in Figure 10, in the
+case of target 1, radar 1 and radar 2 allocate a smaller dwell time, while radar 5 and radar 6 allocate
+a larger dwell time, which indicates that the radar far from the target allocates a larger dwell time.
+The reason is that the farther the radar is from the target, the more dwell time is needed to meet the
+target detection SINR performance requirements. Therefore, the diﬀerent location relationship of the
+target relative to each radar will produce diﬀerent dwell time allocation results, which will aﬀect the
+LPI performance of the radar network.
+The total tracking precision of all the targets at the kth time instant is deﬁned as Root Mean Square
+Error (RMSE):
+RMSE(k) =
+Q
+X
+q=1
+v
+u
+t
+1
+NMC
+NMC
+X
+l=1
+h
+xq
+k −ˆxq
+l,k|k
+i2 +
+h
+yq
+k −ˆyq
+l,k|k
+i2 +
+h
+zq
+k −ˆzq
+l,k|k
+i2
+(33)
+where NMC = 100 is the Monte Carlo experiment number and
+
+ˆxq
+l,k|k, ˆyq
+l,k|k, ˆzq
+l,k|k
+
+is the target position
+estimation obtained in the nth Monte Carlo experiment. Figure 11 is the RMSE tracked by using the
+proposed algorithm.
+Figure 8. Radar dwell time convergence performance.
+Figure 9. Radar SINR convergence performance.
+Sensors 2020, 20, 5944
+16 of 19
+Figure 10. Target 1 radar dwell time allocation ratio.
+Figure 11. RMSE for target tracking.
+The radar network arrangements for diﬀerent numbers of radars are as follows: (1) N = 2:
+Radar 3 and Radar 4; (2) N = 3: Radar 3, Radar 4, and Radar 5; (3) N = 4: Radar 2, Radar 3, Radar 4,
+and Radar 5; (4) N = 5: Radar 1, Radar 2, Radar 3, Radar 4, and Radar 5; (5) N = 6: Radar 1, Radar 2,
+Radar 3, Radar 4, Radar 5, and Radar 6.
+Figure 12 shows the Schleher interception factor of radar network by using diﬀerent number
+of radars for target tracking. When the N = 6 radar network is used to track the target, a better
+Schleher intercept factor can be obtained. From the time index 1s to 134s, when N = 6 and N = 5
+are adopted, radar 1 which is close to target 1 is used for tracking. Compared with N = 4, 3, and 2,
+the Schleher interception factors of N = 6 and N = 5 radar networks are smaller. From 135 s to 234 s,
+the radar networks of N = 6, 5, and 4 track target 1 with radar 2 closer to target 1, while radar 3,
+which is far away from target 1, is used to track target 1 for N = 3 and 2 radar networks. Moreover,
+when the radar networks of N = 3 and N = 2 track target 2, radar 5, which is closer to target 2, is used.
+Therefore, the radar networks of N = 3 and 2 have a poor Schleher interception factor during this
+period. The results show that better LPI optimization results can be obtained when there are close
+radars in the radar network, and vice versa. That is to say, the diﬀerence of LPI performance of radar
+network depends on the geometric layout of radar network, the number of radars, and the distance
+between target and radar network.
+Sensors 2020, 20, 5944
+17 of 19
+Figure 12. Total Schleher intercept factor.
+It can be seen from Figure 13 that the total dwell time of N = 6 and N = 5 radar networks is at
+a minimum, because the sixth radar is far away from target 2 and is not assigned to track target 2.
+When N = 2 radar network is used to track the target, the total dwell time is the largest. The total
+dwell time of N = 3 radar network is less than that of N = 2 radar network, and is greater than that of
+N = 4 radar network. Therefore, the number of radars and the geometry of radar network will aﬀect
+the total dwell time. The algorithm and the radar network form proposed in this paper are used to
+balance the tracking target’s total dwell time with the radar network LPI performance.
+Sum of dwell time[ms]
+Figure 13. Comparison of total dwell time of radar network with diﬀerent numbers of radars.
+5. Conclusions
+In this paper, aiming at the problem of LPI in the radar network system, cooperative game
+theory and NBS were applied to optimize LPI performance of radar network target tracking, and a
+radar network dwell time allocation model based on NBS is proposed. Our primary objective was to
+minimize the total dwell time consumption of the radar network system, while guaranteeing each
+radar’s target detection requirement. The algorithm can achieve Pareto optimality of the system and
+fairness among radars by optimizing the dwell time of each radar under the condition of satisfying the
+detection performance constraints. The dwell time allocation problem of radar network based on NBS
+was transformed into a classical optimization problem. The optimal dwell time strategy of each radar
+was obtained by Lagrange relaxation algorithm, and the dwell time iteration formula of each radar was
+obtained by combining Newton iteration method. According to the results of dwell time allocation,
+the ﬁxed Hungarian algorithm was used to select the target allocation schemes. Compared with the
+comparison algorithm, the proposed algorithm can greatly shorten the total dwell time of all targets
+irradiated by the radar network in the tracking process, eﬀectively reduce the total Schleher intercept
+factor of radar network, and ensure the detection performance of all target tracking. The results also
+Sensors 2020, 20, 5944
+18 of 19
+showed that the geometric arrangement of radar network, the distance between the target and radar
+network, and the number of radars can aﬀect the total Schleher interception factor of the radar network.
+Author Contributions: The work was conducted under the cooperation of all authors. C.X. and L.W. designed
+and performed the experiments; D.Z. analyzed the data. C.X. wrote the paper and all of the authors reviewed the
+manuscript. L.W. contributed to English language correction. All authors have read and agreed to the published
+version of the manuscript.
+Funding: This research was supported by the National Key Research and Development Program of China under
+Grant 2017YFB0502700, the National Natural Science Foundation of China under Grant 61871217, the Postgraduate
+Research and Practice Innovation Program of Jiangsu Province under Grant KYCX18_0291, and the Aviation
+Science Foundation under Grant No. 20182052011.
+Conﬂicts of Interest: The authors declare no conﬂict of interest.
+References
+1.
+Zwaga, J.H.; Boers, Y.; Driessen, H. On tracking performance constrained MFR parameter control.
+In Proceedings of the Sixth International Conference of Information Fusion, Cairns, QLD, Australia,
+8–11 July 2003; pp. 712–718.
+2.
+Wang, X.L.; Yi, W.; Xie, M.C. A joint beam and dwell time allocation strategy for multiple target tracking
+based on phase array radar system. In Proceedings of the 20th International Conference on Information
+Fusion, Xi’an, China, 10–13 July 2017; pp. 1–5.
+3.
+Kuo, T.W.; Chao, Y.S.; Kuo, C.F. Real-time dwell scheduling of component-oriented phased array radars.
+IEEE Trans. Comput. 2005, 54, 47–60.
+4.
+Ristic, B.; Arulampalam, S.; Gordon, N. Beyond the Kalman Filter: Particle Filters for Tracking Applications;
+Artech House: Boston, MA, USA, 2004.
+5.
+Ni, Q.; Zarakovitis, C.C. Nash bargaining game theoretic scheduling for joint channel and power allocation
+in cognitive radio systems. IEEE J. Sel. Areas Commun. 2012, 30, 70–81. [CrossRef]
+6.
+Zhou, S.H.; Liang, X.L.; Yu, Y.; Liu, H.W. Joint radarcommunications co-use waveform design using optimized
+phase perturbation. IEEE Trans. Aerosp. Electron. Syst. 2019, 55, 1227–1240. [CrossRef]
+7.
+Wang, X.R.; Hassanien, A.; Amin, M.G. Dual-function MIMO radar communications system design via
+sparse array optimization. IEEE Trans. Aerosp. Electron. Syst. 2019, 55, 1213–1226. [CrossRef]
+8.
+Liu, F.; Masouros, C.; Li, A.; Ratnarajah, T.; Zhou, J.M. MIMO radar and cellular coexistence: A power-eﬃcient
+approach enabled by interference exploitation. IEEE Trans. Signal Process. 2018, 66, 3681–3695. [CrossRef]
+9.
+Shi, C.G.; Wang, F.; Salous, S.; Zhou, J.J. Distributed power allocation for spectral coexisting multistatic radar
+and communication systems based on Stackelberg game. In Proceedings of the 2019 IEEE International
+Conference on Acoustics, Speech and Signal Processing (ICASSP), Brighton, UK, 12–17 May 2019;
+pp. 4265–4269.
+10.
+Gogineni, S.; Nehorai, A. Game theoretic design for polarimetric MIMO radar target detection. Signal Process.
+2012, 92, 1281–1289. [CrossRef]
+11.
+Song, X.F.; Willett, P.; Zhou, S.L.; Luh, P.B. The MIMO radar and jammer games. IEEE Trans. Signal Process.
+2012, 60, 687–699. [CrossRef]
+12.
+Piezzo, M.; Aubry, A.; Buzzi, S.; Maio, A.D.; Farina, A. Non-cooperative code design in radar networks:
+A game-theoretic approach. EURASIP J. Adv. Signal Process. 2013, 2013, 63. [CrossRef]
+13.
+Bacci, G.; Sanguinetti, L.; Greco, M.S.; Luise, M. A game-theoretic approach for energy-eﬃcient detection in
+radar sensor networks. In Proceedings of the IEEE 7th Sensor Array and Multichannel Signal Processing
+Workshop (SAM), Hoboken, NJ, USA, 17–20 June 2012; pp. 157–160.
+14.
+Deligiannis, A.; Rossetti, G.; Panoui, A.; Lambotharan, S.; Chambers, J.A. Power allocation game between
+a radar network and multiple jammers.
+In Proceedings of the IEEE Radar Conference (RadarConf),
+Philadelphia, PA, USA, 2–6 May 2016; pp. 1–5.
+15.
+Deligiannis, A.; Panoui, A.; Lambotharan, S.; Chambers, J.A. Game-theoretic power allocation and the Nash
+equilibrium analysis for a multistatic MIMO radar network. IEEE Trans. Signal Process. 2017, 65, 6397–6408.
+[CrossRef]
+Sensors 2020, 20, 5944
+19 of 19
+16.
+Sun, B.; Chen, H.W.; Wei, X.Z.; Wang, H.Q.; Li, X. Power allocation for range-only localisation in distributed
+multiple-input multiple-output radar networks—A cooperative game approach. IET Radar Sonar Navig.
+2014, 8, 708–718. [CrossRef]
+17.
+Chen, J.T.; Dai, W.H.; Shen, Y.; Lau, V.K.N.; Win, M.Z. Power management for cooperative localization:
+A game theoretical approach. IEEE Trans. Signal Process. 2016, 64, 6517–6532. [CrossRef]
+18.
+Chen, H.W.; Ta, S.Y.; Sun, B. Cooperative game approach to power allocation for target tracking in distributed
+MIMO radar sensor networks. IEEE Sens. J. 2015, 15, 5423–5432. [CrossRef]
+19.
+Zhang, Z.K.; Tian, Y.B. A novel resource scheduling method of netted radars based on Markov decision
+process during target tracking in clutter. EURASIP J. Adv. Signal Process. 2016, 2016, 16. [CrossRef]
+20.
+Shi, C.G.; Zhou, J.J.; Wang, F. LPI based resource management for target tracking in distributed radar
+network. In Proceedings of the IEEE Radar Conference (RadarConf), Philadelphia, PA, USA, 2–6 May 2016;
+pp. 822–826.
+21.
+Shi, C.G.; Wang, F.; Sellathurai, M.; Zhou, J.J. Low probability of intercept based multicarrier radar jamming
+power allocation for joint radar and wireless communications systems. IET Radar Sonar Navig. 2017, 11,
+802–811. [CrossRef]
+22.
+Shi, C.G.; Salous, S.; Wang, F.; Zhou, J.J. Power allocation for target detection in radar networks based on low
+probability of intercept: A cooperative game theoretical strategy. Radio Sci. 2017, 52, 1030–1045. [CrossRef]
+23.
+Shi, C.G.; Wang, F.; Salous, S.; Zhou, J.J.; Hu, Z.T. Nash bargaining game-theoretic framework for power
+control in distributed multiple-radar architecture underlying wireless communication system. Entropy 2018,
+20, 267. [CrossRef]
+24.
+Shi, C.G.; Zhou, J.J.; Wang, F.; Chen, J. Mutual information–based LPI optimisation for radar network.
+Int. J. Electron. 2015, 102, 1114–1131. [CrossRef]
+25.
+Shi, C.G.; Wang, F.; Sellathurai, M.; Zhou, J.J. Non-cooperative game theoretic power allocation strategy for
+distributed multiple-radar architecture in a spectrum sharing environment. IEEE Access 2018, 6, 17787–17800.
+[CrossRef]
+26.
+Yang, C.G.; Li, J.D.; Tian, Z. Optimal power control for cognitive radio networks under coupled interference
+constraints: A cooperative game-theoretic perspective. IEEE Trans. Veh. Technol. 2010, 59, 1696–1706.
+[CrossRef]
+27.
+She, J.; Wang, F.; Zhou, J.J. A Novel Sensor Selection and Power Allocation Algorithm for Multiple-Target
+Tracking in an LPI Radar Network. Sensors 2016, 16, 2193. [CrossRef]
+28.
+Tichavsky, P.; Muravchik, C.H.; Nehorai, A. Posterior Cramér-Rao bounds for dscrete-time nonlinear ﬁltering.
+IEEE Trans. Signal Process. 1998, 46, 1386–1396. [CrossRef]
+29.
+Glass, J.D.; Smith, L.D. MIMO radar resource allocation using posterior Cramér-Rao lower bounds.
+In Proceedings of the IEEE Aerospace Conference, Big Sky, MT, USA, 5–12 March 2011; pp. 1–9.
+30.
+Yang, G.L.; Li, B.; Tian, X.Z.; Wang, X. Adaptive power control algorithm in cognitive radio based on game
+theory. IET Commun. 2015, 9, 1807–1811. [CrossRef]
+Publisher’s Note: MDPI stays neutral with regard to jurisdictional claims in published maps and institutional
+aﬃliations.
+© 2020 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access
+article distributed under the terms and conditions of the Creative Commons Attribution
+(CC BY) license (http://creativecommons.org/licenses/by/4.0/).
